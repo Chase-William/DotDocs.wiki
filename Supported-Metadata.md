@@ -1,0 +1,69 @@
+**NEEDS TO BE UPDATED!**
+
+- `Class`
+  - IsPublic
+  - IsPrivate
+  - IsInternal
+  - IsProtected
+  - IsAbstract
+  - IsSealed
+  - IsStatic
+  - Parent
+- `Struct`
+  - IsPublic
+  - IsPrivate
+  - IsInternal
+  - IsProtected
+  - Parent
+- `Interface`
+  - IsPublic
+  - IsPrivate
+  - IsInternal
+  - IsProtected
+- `Delegate`
+  - IsPublic
+  - IsPrivate
+  - IsInternal
+  - IsProtected
+  - Parent
+
+#### Members
+
+- `Event`
+  - IsPublic
+  - IsStatic
+  - IsProtected
+  - IsInternal
+  - IsAbstract
+  - IsVirtual
+- `Field`
+  - IsPublic
+  - IsReadonly
+  - IsConstant
+  - IsStatic
+  - IsProtected
+  - IsInternal
+- `Property`
+  - HasGetter
+  - HasSetter
+  - IsGetPublic
+  - IsSetPublic
+  - IsGetProtected
+  - IsSetProtected
+  - IsGetInternal
+  - IsSetInternal
+  - IsAbstract
+  - IsVirtual
+  - IsStatic
+  - IsPublic
+  - IsProtected
+  - IsInternal
+- `Method`
+  - IsPublic
+  - IsAbstract
+  - IsVirtual
+  - IsStatic
+  - ReturnType
+  - Parameters
+  - IsInternal
+  - IsProtected
