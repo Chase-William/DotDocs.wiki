@@ -44,5 +44,13 @@ When a user request documentation for a project, we assume all locally defined p
 
 **What local projects referenced that are actually git sub-modules?**
 
+### Questions & Concerns
+
+#### How will version tracking work?
+
+#### How can we reduce duplicate instances of data between versions?
+
+#### Should members be their own nodes or be apart of their owning type's node?
+
 
 
