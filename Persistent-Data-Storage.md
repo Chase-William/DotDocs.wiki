@@ -32,12 +32,13 @@ We are looking to record the following information:
 4. Information about Types
     1. The assembly this type was defined in
     2. The name of this type
-    3. Types this type depends on
-    4. The accessibility modifiers this type has
+    3. Types this type depends on *(needs further elaboration)*
+    4. The accessibility modifiers this type has *(e.g, private, public, internal...)*
 5. Information about Members
     1. The type this member is defined within
     2. The kind of member this member is *(i.g, Event, Property, Field, Method)*
-    3. The accessibility modifiers this member has
+    3. The accessibility modifiers this member has *(e.g, private, public, internal...)*
+    4. The data type of this member
 
 #### Assumptions
 
