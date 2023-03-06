@@ -48,8 +48,7 @@ When a user request documentation for a project, we assume all locally defined p
 
 #### Adding Supporting Assemblies
 
-Situation #1: 
-A developer attempts to add an assembly that has already been added indirectly as a supporting assembly to another repository.
+##### A developer attempts to add an assembly that has already been added indirectly as a supporting assembly to another repository. How will this work?
 
 #### How will version tracking work?
 
