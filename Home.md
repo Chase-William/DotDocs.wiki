@@ -1,32 +1,18 @@
-**NEEDS TO BE UPDATED!**
+## User Story
 
-## Directories
+Kanye wants to upload his github project so that it will have corresponding online documentation.
 
-### `project/`
-The `project` directory contains the current project and all it's local project dependencies. The contents of each projects folder is identical to the source besides the following:
+### Success Flow
 
-- Namespaces always have a folder
-- Each file only contains one type, therefore nested types are in their own file *(look for `<parent>+<child>` structure)*
-- All files are `.json` files
-
-### `meta/`
-The `meta` directory contains all the *glue* that binds the local projects and their external dependencies together.
-
-#### `types.json`
-This file consists of many `TypeDefinition` types which connects all type information so type hierarchies can be looked up to root. This also includes type arguments and their parents as well. Other important facts:
-
-- Only one `TypeDefinition` exists per type
-- Types are linked via a key that is their *<namespace>.<type>* or *FullName*
-
-An example type definition:
-
-```json
-"Id": "Docshark.Core.BuildManager",
-"Parent": "System.Object",
-"TypeArguments": [],
-"Namespace": "Docshark.Core",
-"AssemblyPath": "C:\\Dev\\Docshark.Core\\src\\Docshark.Core\\bin\\Debug\\net6.0\\Docshark.Core.dll",
-"AssemblyName": "Docshark.Core.dll",
-"TypeName": "BuildManager",
-"Comments": null
-```
+1. User provides a url to their github repository
+2. DotDocs clones the project to a temporary location
+3. DotDocs aggregates all `.csproj` files and determines if their are unrelated project structures
+4. If unrelated project structures exist, the user is prompted to choose which structure to document, otherwise the singularity is selected automatically
+5. Each `.csproj` file is checked to ensure documentation generation is enabled before build
+6. The root `.csproj` file receives the `msbuild` command with parameters to generate an *ms binlog* *(this builds the project and all dependencies recursively)*
+7. Upon build completion, the *binlog* is loaded into DotDocs for inspection
+8. Required assemblies are aggregated and loaded into a reflection only context for inspection using Microsoft's `MetadataLoadContext`
+9. DotDocs iterates through each local project assembly's types and records them
+10. DotDocs iterates through each non local project assembly and records types
+11. Corresponding written documentation is loaded for each type *(local, non-local)*
+12. 
