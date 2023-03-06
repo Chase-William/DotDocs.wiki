@@ -12,7 +12,32 @@ Due to the nature of type systems, a graph database would be the best option for
 
 #### What do We Want?
 
-
+We are looking to record the following information:
+1. Repository
+    1. The name of the repository
+    2. The url of the repository *(where it was cloned from)*
+    3. The associated commit hash
+    4. Date & time this repository was added to our network
+    5. The projects that belong to this repository
+2. Projects
+    1. The repository this project came from
+    2. Projects this project depends on
+    3. The produced assembly from this project
+3. Assemblies
+    1. Is this assembly produced by a local project
+    2. The name of the assembly
+    3. The version of the assembly
+    4. The types within this assembly
+    5. Assembly Dependencies
+4. Information about Types
+    1. The assembly this type was defined in
+    2. The name of this type
+    3. Types this type depends on
+    4. The accessibility modifiers this type has
+5. Information about Members
+    1. The type this member is defined within
+    2. The kind of member this member is *(i.g, Event, Property, Field, Method)*
+    3. The accessibility modifiers this member has
 
 #### Assumptions
 
