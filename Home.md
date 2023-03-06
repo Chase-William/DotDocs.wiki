@@ -4,7 +4,7 @@
 2. Kevin wants to view Kanye's repository from a *external* perspective as he is only using it as a supporting library to his own project.
 3. Em wants to view Kanye's repository from an *internal* perspective as he plans to contribute via a PR.
 
-### Success Flow
+### General Success Flow
 
 1. User provides a url to their github repository
 2. DotDocs clones the project to a temporary location
@@ -17,4 +17,4 @@
 9. DotDocs iterates through each local project assembly's types and records them
 10. DotDocs iterates through each non local project assembly and records types
 11. Corresponding written documentation is loaded for each type *(local, non-local)*
-12. 
+12. New and existing information is applied to the `Neo4j` database instance
