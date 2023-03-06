@@ -38,6 +38,14 @@ We are looking to record the following information:
     3. The accessibility modifiers this member has *(e.g, private, public, internal...)*
     4. The data type of this member
 
+#### User Assemblies
+
+
+
+#### Supporting Assemblies
+
+
+
 #### Assumptions
 
 When a user request documentation for a project, we assume all locally defined projects referenced are to be apart of *this* project and version.
