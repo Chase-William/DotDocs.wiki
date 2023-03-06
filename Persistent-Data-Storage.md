@@ -40,7 +40,9 @@ We are looking to record the following information:
 
 #### User Assemblies
 
+We will be storing all information about a repository that could be used in either *external* or *internal* perspectives. This will prevent *partial data* as maybe not everything is present in the database to view the repository in an *internal* perspective. I could allow a repo to be uploaded with only the information needed for *external* perspective, but what if they want to change that later? Yes, the server could pull it back down using the saved *url* and *commit hash* to reprocess. Yes, another repository referencing this repository as a supporting repository would only have access to those public members, therefore, this reprocess could work. However, I am not interested in adding this extra complexity for seemingly little gain. All projects using this are open source, so all their information is visible anyway making this concept pointless.
 
+Expanding on the *partial data* idea, this could make version tracking and any *clever* mechanics for duplication reduction much more difficult to implement/troubleshoot.
 
 #### Supporting Assemblies
 
