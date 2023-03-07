@@ -8,3 +8,7 @@ The only way to prevent individuals other than the repository owner the right of
 #### Auth Solution
 If we have the owner account email, we could send them a code and have them enter it. I prefer this email approach over logging in as it is much simpler for now.
 
+#### Auth Backend Setup
+
+Ideally, we will have a isolated server just for authentication running MySQL 8.0. We can have a table for Users which will basically hold an numeric auto-incremented id and their email. This `User` table can then be referenced by another table named something like `Session` which will have a foreign key to the user, an apikey value, and a creation timestamp.
+
