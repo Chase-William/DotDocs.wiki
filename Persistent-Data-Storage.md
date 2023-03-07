@@ -48,7 +48,7 @@ Expanding on the *partial data* idea, this could make version tracking and any *
 
 
 
-#### Assumptions
+### Assumptions
 
 When a user request documentation for a project, we assume all locally defined projects referenced are to be apart of *this* project and version.
 
@@ -62,7 +62,15 @@ When a user request documentation for a project, we assume all locally defined p
 
 #### How will version tracking work?
 
-We have two ways to track versions; repo commit hashes and assembly versions.
+> Version tracking will be done via an assembly's version.
+
+More information about .NET's assembly versioning can be found [here](https://learn.microsoft.com/en-us/dotnet/standard/assembly/versioning). The approach below is how assembly information will be retrieved in DotDocs.
+
+```cs
+Assembly.GetName().Version // <major version>.<minor version>.<build number>.<revision>
+```
+
+This approach was selected as a persistent versioning metric is required at an assembly level. For example, if a user adds a repository that adds supporting assemblies to the database *(i.e., supporting assemblies owned by another party)*. If the supporting party later adds their repository, we need to identify that their assemblies already exists in the database, moreover, we need to identify if that exact version is already added. Once this is determined, we can use the existing records and prevent overwriting or duplication. Lastly, this tracking will allow us to develop a system for version tracking changes.
 
 When a user provides a github repository, we have the commit hash of the repository and the versions of the assemblies.
 
