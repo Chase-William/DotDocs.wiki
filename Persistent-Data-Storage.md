@@ -56,11 +56,9 @@ When a user request documentation for a project, we assume all locally defined p
 
 ### Questions & Concerns
 
-If supporting assemblies are being saved, what is the point of authenticating a user owns a repository when adding it directly. This idea undermines the entire purpose of authenticating.
-
-When handling different versions of the same assembly, should we store snapshots or diffs?
-
-Should the web server for the user website be a separate server than the one processing the C# projects? Meaning, the web server for users could be a `Node.js` application, whereas, the C# project processing server can be a `ASP.NET` server running `.NET 6.0`.
+1. If supporting assemblies are being saved, what is the point of authenticating a user owns a repository when adding it directly. This idea undermines the entire purpose of authenticating.
+2. When handling different versions of the same assembly, should we store snapshots or diffs?
+3. Should the web server for the user website be a separate server than the one processing the C# projects? Meaning, the web server for users could be a `Node.js` application, whereas, the C# project processing server can be a `ASP.NET` server running `.NET 6.0`.
 
 ##### A developer attempts to add an assembly that has already been added indirectly as a supporting assembly to another repository. How will this work?
 
@@ -78,7 +76,7 @@ Using assembly versions for version tracking was selected as it offers the most 
 
 #### How can we reduce duplicate instances of data between versions?
 
-
+See Questions.
 
 #### Should members be their own nodes or be apart of their owning type's node?
 
