@@ -46,7 +46,7 @@ Expanding on the *partial data* idea, this could make version tracking and any *
 
 #### Supporting Assemblies
 
-
+Supporting assemblies will have all information required for either `external` or `internal` perspectives saved.
 
 ### Assumptions
 
@@ -58,9 +58,9 @@ When a user request documentation for a project, we assume all locally defined p
 
 If supporting assemblies are being saved, what is the point of authenticating a user owns a repository when adding it directly. This idea undermines the entire purpose of authenticating.
 
-#### Adding Supporting Assemblies
+When handling different versions of the same assembly, should we store snapshots or diffs?
 
-Supporting assemblies will have all information required for either `external` or `internal` perspectives saved.
+Should the web server for the user website be a separate server than the one processing the C# projects? Meaning, the web server for users could be a `Node.js` application, whereas, the C# project processing server can be a `ASP.NET` server running `.NET 6.0`.
 
 ##### A developer attempts to add an assembly that has already been added indirectly as a supporting assembly to another repository. How will this work?
 
@@ -77,6 +77,8 @@ Assembly.GetName().Version // <major version>.<minor version>.<build number>.<re
 Using assembly versions for version tracking was selected as it offers the most consistent & simplistic approach. For example, if a user adds a repository that adds supporting assemblies to the database *(i.e., supporting assemblies owned by another party)*. If the owner of the supporting library later adds their repository, we need to identify that their assemblies already exists in the database, moreover, we need to identify if that exact version is already added. Once this is determined, we can use the existing records and prevent overwriting or duplication.
 
 #### How can we reduce duplicate instances of data between versions?
+
+
 
 #### Should members be their own nodes or be apart of their owning type's node?
 
