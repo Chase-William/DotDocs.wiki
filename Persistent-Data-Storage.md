@@ -56,7 +56,11 @@ When a user request documentation for a project, we assume all locally defined p
 
 ### Questions & Concerns
 
+If supporting assemblies are being saved, what is the point of authenticating a user owns a repository when adding it directly. This idea undermines the entire purpose of authenticating.
+
 #### Adding Supporting Assemblies
+
+Supporting assemblies will have all information required for either `external` or `internal` perspectives saved.
 
 ##### A developer attempts to add an assembly that has already been added indirectly as a supporting assembly to another repository. How will this work?
 
