@@ -62,6 +62,8 @@ When a user request documentation for a project, we assume all locally defined p
 
 ##### A developer attempts to add an assembly that has already been added indirectly as a supporting assembly to another repository. How will this work?
 
+Since we are storing all information for `external` and `internal` perspectives for supporting assemblies; we can simply inform the user this repository has already been documented.
+
 #### How will version tracking work?
 
 > Version tracking will be done via an assembly's version.
