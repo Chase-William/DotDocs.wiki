@@ -48,6 +48,10 @@ Expanding on the *partial data* idea, this could make version tracking and any *
 
 Supporting assemblies will have all information required for either `external` or `internal` perspectives saved.
 
+#### Association
+
+
+
 ### Assumptions
 
 When a user request documentation for a project, we assume all locally defined projects referenced are to be apart of *this* project and version.
