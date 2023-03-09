@@ -1,0 +1,1 @@
+#### How do I prevent users from impersonating existing assemblies to take versions and/or clutter up the database with fake data.
