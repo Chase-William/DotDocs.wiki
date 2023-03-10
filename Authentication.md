@@ -18,4 +18,7 @@ Once the user enters the correct code, a `JWT` is created with a payload of the 
 
 Ideally, we will have a server just for authentication running MySQL 8.0. We can have a table for Users which will basically hold an numeric auto-incremented id and their email. This `User` table can then be referenced by another table named something like `Session` which will have a foreign key to the user, an apikey value, and a creation timestamp.
 
+Auth Steps:
+1. Query [this](https://api.github.com/repos/Chase-William/.Docs) to acquire login *(aka account name)* and user id
+2. 
 
