@@ -33,6 +33,8 @@ graph LR
 
 ## `Repository` Node
 
+Represents a github repository that has C# projects.
+
 ### Properties
 
 | Name | Type | Description |
@@ -57,6 +59,8 @@ graph LR
 
 ## `Project` Node
 
+Represents a C# project that produces an assembly.
+
 ### Properties
 
 | Name | Type | Description |
@@ -79,6 +83,24 @@ graph LR
     PA -->|PRODUCES| AA(AssemblyA)
     PB -->|PRODUCES| AB(AssemblyB)
 ```
+
+## `Assembly` Node
+
+Represents a C# assembly (i.e., `.dll`) that may be produced by a `Project` or simply exists as a supporting library.
+
+### Properties
+
+| Name | Type | Description |
+| --- | --- | --- |
+| id | `int` | Primary Key. |
+| name | `string` | Name of the assembly. |
+
+
+### Relationships
+
+| Name | Target | Description |
+| --- | --- | --- |
+| USES | `Project` | Denotes the *sender* project depends on and uses the *target* project. |
 
 ### Why Type Members are Nodes
 
