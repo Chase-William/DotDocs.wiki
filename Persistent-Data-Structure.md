@@ -18,12 +18,15 @@ graph LR
     Repository -->|HAS| PA(ProjectA)
     Repository -->|HAS| PB(ProjectB)
     Repository -->|HAS| PC(ProjectC)
-    PA -->|PROVIDES| AA(AssemblyA)
-    PB -->|PROVIDES| AB(AssemblyB)
-    PC -->|PROVIDES| AC(AssemblyC)
+    PA -->|PRODUCES| AA(AssemblyA)
+    PB -->|PRODUCES| AB(AssemblyB)
+    PC -->|PRODUCES| AC(AssemblyC)
     AA -->|HAS| TA(TypeA)
     AA -->|HAS| TB(TypeB)
-    AB -->|HAS| T
+    AB -->|HAS| TC(TypeC)
+    AC -->|HAS| TD(TypeD)
+    AC -->|HAS| TE(TypeE)
+    AC -->|HAS| TF(TypeF)
 ```
 
 # Node Definitions
@@ -32,7 +35,7 @@ graph LR
 
 ### Properties
 
-| Name | Type | Value |
+| Name | Type | Description |
 | --- | --- | --- |
 | id | `int` | Primary Key of node. |
 | name | `string` | Name of the repository. |
@@ -42,9 +45,40 @@ graph LR
 
 ### Relationships
 
-| Key | Value |
-| --- | --- |
-| 
+| Name | Target | Description |
+| --- | --- | --- |
+| HAS | `Project` | Denotes the referenced project is apart of this repository. |
+
+```mermaid
+graph LR
+    Repository -->|HAS| PA(ProjectA)
+    Repository -->|HAS| PB(ProjectB)
+```
+
+## `Project` Node
+
+### Properties
+
+| Name | Type | Description |
+| --- | --- | --- |
+| id | `int` | Primary Key. |
+| name | `string` | Name of this project. |
+| sdk | `string` | Software Developer Kit this project uses. |
+| targetFramework | `string` | Target Framework of this project. |
+
+### Relationships
+
+| Name | Target | Description |
+| --- | --- | --- |
+| USES | `Project` | Denotes the *sender* project depends on and uses the *target* project. |
+| PRODUCES | `Assembly` | Denotes the *sender* project, once compiled, produces the *target* assembly. |
+
+```mermaid
+graph LR
+    PA(ProjectA) -->|USES| PB(ProjectB)
+    PA -->|PRODUCES| AA(AssemblyA)
+    PB -->|PRODUCES| AB(AssemblyB)
+```
 
 ### Why Type Members are Nodes
 
