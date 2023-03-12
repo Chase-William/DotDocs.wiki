@@ -311,7 +311,7 @@ Represents a C# field that resides within a C# type.
 ##### *USES* Relationship
 
 | Properties | Type | Value(s) | Description |
-| --- | --- | --- |
+| --- | --- | --- | --- |
 | context | `string` | fieldType, declaringType, [Read](#typeInfo) | Denotes the context (i.e., property) the relationship exist for. |
 
 ### `Method` Node
