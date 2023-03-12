@@ -117,14 +117,15 @@ graph LR
 | Name | Type | Description |
 | --- | --- | --- |
 | id | `int` | Primary Key. |
-| 
+| fullName | `string` | [Read](#typeInfo) |
+| name | `string` | [Read](#typeInfo) |
+| namespace | `string` | [Read](#typeInfo) |
 
 ### Relationships
 
 | Name | Target | Description |
 | --- | --- | --- |
 | USES | `Type` | Denotes the *sender* type is dependent on the *target* type. |
-
 
 > The `Type` node uses relationships instead of properties when referencing other `Type` nodes explaining the quantity relationship definitions. For example, for the property [BaseType](https://learn.microsoft.com/en-us/dotnet/api/system.type.basetype), we use a relationship instead of a foreign key.
 
@@ -137,3 +138,6 @@ graph LR
 - [Neo4j Database Concepts](https://neo4j.com/docs/getting-started/current/appendix/graphdb-concepts/)
 
 > Although you must store a relationship in a particular direction, Neo4j has equal traversal performance in either direction, so you can query the relationship without specifying direction. - [Neo4j Graph Guidelines](https://neo4j.com/docs/getting-started/current/data-modeling/guide-data-modeling/)
+
+<a name="typeInfo"></a>
+### [Microsoft `TypeInfo`](https://learn.microsoft.com/en-us/dotnet/api/system.reflection.typeinfo)
