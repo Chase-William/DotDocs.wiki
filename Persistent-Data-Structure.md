@@ -134,7 +134,6 @@ Represents a C# `Type` that belongs to an assembly.
 | isByRef | `boolean` | [Read](#typeInfo) |
 | isByRefLike | `boolean` | [Read](#typeInfo) |
 | isClass | `boolean` | [Read](#typeInfo) |
-| isCollectible | `boolean` | [Read](#typeInfo) |
 | isCOMObject | `boolean` | [Read](#typeInfo) |
 | isConstructedGenericType | `boolean` | [Read](#typeInfo) |
 | isContextful | `boolean` | [Read](#typeInfo) |
@@ -165,6 +164,7 @@ Represents a C# `Type` that belongs to an assembly.
 | isValueType | `boolean` | [Read](#typeInfo) |
 | isVariableBoundArray | `boolean` | [Read](#typeInfo) |
 | isVisible | `boolean` | [Read](#typeInfo) |
+| isSpecialName | `boolean` | [Read](#typeInfo) |
 | name | `string` | [Read](#typeInfo) |
 | namespace | `string` | [Read](#typeInfo) |
 
@@ -177,8 +177,8 @@ Represents a C# `Type` that belongs to an assembly.
 - isSecurityCritical
 - isSecuritySafeCritical
 - isSecurityTransparent
-- isSpecialName | | // So what are we doing with backing fields?
 - MetadataToken
+- isCollectible
 
 ### Non-Stored Computed Model Properties
 
@@ -199,7 +199,7 @@ Represents a C# `Type` that belongs to an assembly.
 
 | Properties | Type | Value(s) | Description |
 | --- | --- | --- |
-| context | `string` | baseType, declaringType, underlyingSystemType | Denotes the context or property the relationship exists for. |
+| context | `string` | baseType, declaringType, underlyingSystemType | Denotes the context (i.e., property) the relationship exists for. |
 
 // Just handling these three values for now.
 
@@ -303,6 +303,16 @@ Represents a C# field that resides within a C# type.
 
 #### Relationships
 
+| Name | Target | Description |
+| --- | --- | --- |
+| USES | `Type` | Denotes the *sender* type is dependent on the *target* type. |
+
+##### *USES* Relationship
+
+| Properties | Type | Value(s) | Description |
+| --- | --- | --- |
+| context | `string` | fieldType, declaringType, [Read](#typeInfo) | Denotes the context (i.e., property) the relationship exist for. |
+
 ### `Method` Node
 
 #### Properties
@@ -315,7 +325,6 @@ Represents a C# field that resides within a C# type.
 
 
 ### `Property` Node
-
 
 
 ### Why Type Members are Nodes
