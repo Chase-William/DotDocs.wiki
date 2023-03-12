@@ -80,6 +80,8 @@ Assembly.GetName().Version // <major version>.<minor version>.<build number>.<re
 
 Using assembly versions for version tracking was selected as it offers the most consistent & simplistic approach. For example, if a user adds a repository that adds supporting assemblies to the database *(i.e., supporting assemblies owned by another party)*. If the owner of the supporting library later adds their repository, we need to identify that their assemblies already exists in the database, moreover, we need to identify if that exact version is already added. Once this is determined, we can use the existing records and prevent overwriting or duplication.
 
+**Checkout [Time-bound and Versioning Documentation for Neo4j](https://neo4j.com/docs/getting-started/current/data-modeling/modeling-designs/#model-time-versions)**
+
 #### How can we reduce duplicate instances of data between versions?
 
 See Questions.
