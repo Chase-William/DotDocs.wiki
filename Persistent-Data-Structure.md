@@ -195,11 +195,21 @@ Represents a C# `Type` that belongs to an assembly.
 | --- | --- | --- |
 | USES | `Type` | Denotes the *sender* type is dependent on the *target* type. |
 
+#### *USES* Relationship
+
+| Properties | Type | Value(s) | Description |
+| --- | --- | --- |
+| context | `string` | baseType, declaringType, underlyingSystemType | Denotes the context or property the relationship exists for. |
+
+// Just handling these three values for now.
+
 > The `Type` node uses relationships instead of properties when referencing other `Type` nodes explaining the quantity relationship definitions. For example, for the property [BaseType](https://learn.microsoft.com/en-us/dotnet/api/system.type.basetype), we use a relationship instead of a foreign key.
 
 ## Comment Nodes
 
 The following nodes represent comments given to various C# assembly members and/or type members.
+
+Comments do not create their own relationships, as they have an Out-Degree *(outdeg(v))* of 0. In other words, they only receive existing relationships.
 
 ### `CommonComment` Node
 
@@ -214,8 +224,6 @@ Represents a comment denoting a C# field or event.
 | example | `string` | Example of the comment. |
 | remarks | `string` | Remarks about the comment. |
 
-#### Relationships
-
 ### `TypeComment` Node
 
 Represents a comment denoting a C# type.
@@ -229,8 +237,6 @@ Represents a comment denoting a C# type.
 | example | `string` | Example of the comment. |
 | remarks | `string` | Remarks about the comment. |
 | parameters | `List<string name, string text>` | Descriptions of delegate type parameters. |
-
-#### Relationships
 
 ### `MethodComment` Node
 
@@ -248,8 +254,6 @@ Represents a comment denoting a C# method.
 | typeParameters | `List<string name, string text>` | Descriptions of a methods type parameters. |
 | responses | `List<string code, string text>` | Descriptions of codes. |
 | returns | `string` | Text regarding the method's return. |
-
-#### Relationships
 
 ## Member Nodes
 
@@ -321,6 +325,7 @@ Represents a C# field that resides within a C# type.
 ### Resources
 - [Neo4j Graph Guidelines](https://neo4j.com/docs/getting-started/current/data-modeling/guide-data-modeling/)
 - [Neo4j Database Concepts](https://neo4j.com/docs/getting-started/current/appendix/graphdb-concepts/)
+- [Graph Terminology](https://www.csl.mtu.edu/cs2321/www/newLectures/24_Graph_Terminology.html)
 
 > Although you must store a relationship in a particular direction, Neo4j has equal traversal performance in either direction, so you can query the relationship without specifying direction. - [Neo4j Graph Guidelines](https://neo4j.com/docs/getting-started/current/data-modeling/guide-data-modeling/)
 
