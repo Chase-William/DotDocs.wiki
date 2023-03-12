@@ -120,6 +120,7 @@ graph LR
 | assemblyQualifiedName | `string` | [Read](#typeInfo) |
 | containsGenericParameters | `boolean` | [Read](#typeInfo) |
 | fullName | `string` | [Read](#typeInfo) |
+| genericParameterPosition | `int` | [Read](#typeInfo) |
 | hasElementType | `boolean` | [Read](#typeInfo) |
 | isAbstract | `boolean` | [Read](#typeInfo) |
 | isAnsiClass | `boolean` | [Read](#typeInfo) |
@@ -163,19 +164,26 @@ graph LR
 | name | `string` | [Read](#typeInfo) |
 | namespace | `string` | [Read](#typeInfo) |
 
-| isStatic | `boolean` | [Read](#typeInfo) | // Check this
+### Temporary Omitted Properties
 
-Omitted:
-- genericParameterPosition
 - GUID
-- isImport 
+- isImport
 - isPointer
 - isPrimitive
 - isSecurityCritical
 - isSecuritySafeCritical
 - isSecurityTransparent
-- isSpecialName // So what are we doing with backing fields?
+- isSpecialName | | // So what are we doing with backing fields?
 - MetadataToken
+
+### Non-Stored Computed Model Properties
+
+| Name | Description |
+| --- | --- |
+| isStatic | Determined by, `Type.IsAbstract && Type.IsSealed`. |
+| isPrivate | Determined by, `Type.IsNestedPrivate`. |
+| isProtected | Determined by, `Type.IsNestedFamily \|\| Type.IsNestedFamANDAssem \|\| Type.IsNestedFamORAssem`. |
+| isInternal | Determined by, `info.IsNotPublic && !info.IsNested \|\| info.IsNestedAssembly \|\| info.IsNestedFamORAssem \|\| info.IsNestedFamANDAssem`. |
 
 ### Relationships
 
@@ -184,6 +192,40 @@ Omitted:
 | USES | `Type` | Denotes the *sender* type is dependent on the *target* type. |
 
 > The `Type` node uses relationships instead of properties when referencing other `Type` nodes explaining the quantity relationship definitions. For example, for the property [BaseType](https://learn.microsoft.com/en-us/dotnet/api/system.type.basetype), we use a relationship instead of a foreign key.
+
+## Comment Nodes
+
+### `CommonComment` Node
+
+| Name | Type | Description |
+| --- | --- | --- |
+| id | `int` | Primary Key. | 
+| summary | `string` | Summary of the comment. |
+| example | `string` | Example of the comment. |
+| remarks | `string` | Remarks about the comment. |
+
+### `TypeComment` Node
+
+| Name | Type | Description |
+| --- | --- | --- |
+| id | `int` | Primary Key. | 
+| summary | `string` | Summary of the comment. |
+| example | `string` | Example of the comment. |
+| remarks | `string` | Remarks about the comment. |
+| parameters | `List<string name, string text>` | Descriptions of delegate type parameters. |
+
+### `MethodComment` Node
+
+| Name | Type | Description |
+| --- | --- | --- |
+| id | `int` | Primary Key. | 
+| summary | `string` | Summary of the comment. |
+| example | `string` | Example of the comment. |
+| remarks | `string` | Remarks about the comment. |
+| parameters | `List<string name, string text>` | Descriptions of method parameters. |
+| typeParameters | `List<string name, string text>` | Descriptions of a methods type parameters. |
+| responses | `List<string code, string text>` | Descriptions of codes. |
+| returns | `string` | Text regarding the method's return. |
 
 ### Why Type Members are Nodes
 
