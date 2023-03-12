@@ -187,18 +187,6 @@ Represents a C# `Type` that belongs to an assembly.
 | name | `string` | [Read](#typeInfo) |
 | namespace | `string` | [Read](#typeInfo) |
 
-### Temporary Omitted Properties
-
-- GUID
-- isImport
-- isPointer
-- isPrimitive
-- isSecurityCritical
-- isSecuritySafeCritical
-- isSecurityTransparent
-- MetadataToken
-- isCollectible
-
 ### Non-Stored Computed Model Properties
 
 | Name | Description |
@@ -218,7 +206,7 @@ Represents a C# `Type` that belongs to an assembly.
 #### *USES* Relationship
 
 | Properties | Type | Value(s) | Description |
-| --- | --- | --- |
+| --- | --- | --- | --- |
 | context | `string` | baseType, declaringType, underlyingSystemType | Denotes the context (i.e., property) the relationship exists for. |
 
 > The `Type` node uses relationships instead of properties when referencing other `Type` nodes explaining the quantity relationship definitions. For example, for the property [BaseType](https://learn.microsoft.com/en-us/dotnet/api/system.type.basetype), we use a relationship instead of a foreign key.
@@ -314,11 +302,6 @@ Represents a C# field that resides within a C# type.
 | isStatic | `boolean` | [Read](#typeInfo) |
 | name | `string | [Read](#typeInfo) |
 
-##### Omitted Properties
-
-- IsCollectable, is irrelevant for documentation purposes.
-- MetadataToken
-
 #### Relationships
 
 | Name | Target | Description |
@@ -338,6 +321,24 @@ Represents a C# field that resides within a C# type.
 | Name | Type | Description |
 | --- | --- | --- |
 | id | `int` | Primary Key. |
+| containsGenericParameters | `boolean` | [Read](#typeInfo) |
+| isAbstract | `boolean` | [Read](#typeInfo) |
+| isAssembly | `boolean` | [Read](#typeInfo) |
+| isConstructedGenericMethod | `boolean` | [Read](#typeInfo) |
+| isConstructor | `boolean` | [Read](#typeInfo) |
+| isFamily | `boolean` | [Read](#typeInfo) |
+| isFamilyAndAssembly | `boolean` | [Read](#typeInfo) |
+| isFamilyOrAssembly | `boolean` | [Read](#typeInfo) |
+| isFinal | `boolean` | [Read](#typeInfo) |
+| isGenericMethod | `boolean` | [Read](#typeInfo) |
+| isGenericMethodDefinition | `boolean` | [Read](#typeInfo) |
+| isHideBySig | `boolean` | [Read](#typeInfo) |
+| isPrivate | `boolean` | [Read](#typeInfo) |
+| isPublic | `boolean` | [Read](#typeInfo) |
+| isSpecialName | `boolean` | [Read](#typeInfo) |
+| isStatic | `boolean` | [Read](#typeInfo) |
+| isVirtual | `boolean` | [Read](#typeInfo) |
+| name | `string` | [Read](#typeInfo) |
 
 #### Relationships
 
@@ -359,3 +360,4 @@ Represents a C# field that resides within a C# type.
 <a name="typeInfo"></a>
 #### [`TypeInfo`](https://learn.microsoft.com/en-us/dotnet/api/system.reflection.typeinfo)
 #### [`FieldInfo`](https://learn.microsoft.com/en-us/dotnet/api/system.reflection.fieldinfo)
+#### [`MethodInfo`](https://learn.microsoft.com/en-us/dotnet/api/system.reflection.methodinfo)
