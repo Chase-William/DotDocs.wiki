@@ -10,8 +10,10 @@
 | Project | Refers to a C# project (i.e., `.csproj`) that came from a repository. |
 | Assembly | Refers to a C# assembly (i.e., `.dll`) that was either built from a `Project` or provided as a supporting assembly. |
 | Type | Refers to a C# type defined within an assembly. |
-| Member | ? |
-| Comment | ? |
+| Property | Refers to a C# property residing within a C# type. |
+| Event | Refers to a C# event residing within a C# type. |
+| Method | Refers to a C# method residing within a C# type. |
+| Field | Refers to a C# field residing within a C# type. |
 
 ```mermaid
 graph LR
@@ -27,6 +29,17 @@ graph LR
     AC -->|HAS| TD(TypeD)
     AC -->|HAS| TE(TypeE)
     AC -->|HAS| TF(TypeF)
+    TF -->|HAS| CF(CommentF)
+    TA -->|HAS| CA(CommentA)
+    TD -->|HAS| CD(CommentD)
+    TE -->|USES| TF
+    TF -->|HAS| EA(EventA)
+    TF -->|HAS| PROPA(PropertyA)
+    EA -->|HAS| CCA(CommonCommentA)
+    PROPA -->|HAS| CCB(CommentCommentB)
+    TD -->|HAS| MA(MethodA)
+    MA -->|HAS| MCA(MethodCommentA)
+    TE -->|HAS| FA(FieldA)
 ```
 
 # Node Definitions
@@ -194,14 +207,13 @@ Represents a C# `Type` that belongs to an assembly.
 | Name | Target | Description |
 | --- | --- | --- |
 | USES | `Type` | Denotes the *sender* type is dependent on the *target* type. |
+| HAS | `TypeComment` | Denotes this type has a comment. **Subject to change when versioning is implemented.** |
 
 #### *USES* Relationship
 
 | Properties | Type | Value(s) | Description |
 | --- | --- | --- |
 | context | `string` | baseType, declaringType, underlyingSystemType | Denotes the context (i.e., property) the relationship exists for. |
-
-// Just handling these three values for now.
 
 > The `Type` node uses relationships instead of properties when referencing other `Type` nodes explaining the quantity relationship definitions. For example, for the property [BaseType](https://learn.microsoft.com/en-us/dotnet/api/system.type.basetype), we use a relationship instead of a foreign key.
 
