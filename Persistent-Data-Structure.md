@@ -95,12 +95,38 @@ Represents a C# assembly (i.e., `.dll`) that may be produced by a `Project` or s
 | id | `int` | Primary Key. |
 | name | `string` | Name of the assembly. |
 
-
 ### Relationships
 
 | Name | Target | Description |
 | --- | --- | --- |
 | USES | `Project` | Denotes the *sender* project depends on and uses the *target* project. |
+
+```mermaid
+graph LR
+    AA(AssemblyA) -->|USES| AB(AssemblyB)
+    AA -->|USES| AC(AssemblyC)
+    AC -->|USES| AD(AssemblyD)
+```
+
+> The above figure is basically a conventional assembly dependency graph.
+
+## `Type` Node
+
+### Properties
+
+| Name | Type | Description |
+| --- | --- | --- |
+| id | `int` | Primary Key. |
+| 
+
+### Relationships
+
+| Name | Target | Description |
+| --- | --- | --- |
+| USES | `Type` | Denotes the *sender* type is dependent on the *target* type. |
+
+
+> The `Type` node uses relationships instead of properties when referencing other `Type` nodes explaining the quantity relationship definitions. For example, for the property [BaseType](https://learn.microsoft.com/en-us/dotnet/api/system.type.basetype), we use a relationship instead of a foreign key.
 
 ### Why Type Members are Nodes
 
