@@ -112,6 +112,10 @@ graph LR
 
 ## `Type` Node
 
+Represents a C# `Type` that belongs to an assembly.
+
+> The properties below are actually pulled from a `TypeInfo` instance providing more detail than the `Type` type.
+
 ### Properties
 
 | Name | Type | Description |
@@ -195,7 +199,13 @@ graph LR
 
 ## Comment Nodes
 
+The following nodes represent comments given to various C# assembly members and/or type members.
+
 ### `CommonComment` Node
+
+Represents a comment denoting a C# field or event.
+
+#### Properties
 
 | Name | Type | Description |
 | --- | --- | --- |
@@ -204,7 +214,13 @@ graph LR
 | example | `string` | Example of the comment. |
 | remarks | `string` | Remarks about the comment. |
 
+#### Relationships
+
 ### `TypeComment` Node
+
+Represents a comment denoting a C# type.
+
+#### Properties
 
 | Name | Type | Description |
 | --- | --- | --- |
@@ -214,7 +230,13 @@ graph LR
 | remarks | `string` | Remarks about the comment. |
 | parameters | `List<string name, string text>` | Descriptions of delegate type parameters. |
 
+#### Relationships
+
 ### `MethodComment` Node
+
+Represents a comment denoting a C# method.
+
+#### Properties
 
 | Name | Type | Description |
 | --- | --- | --- |
@@ -227,6 +249,71 @@ graph LR
 | responses | `List<string code, string text>` | Descriptions of codes. |
 | returns | `string` | Text regarding the method's return. |
 
+#### Relationships
+
+## Member Nodes
+
+The following nodes represent members that can exist within a C# type.
+
+### `Event` Node
+
+#### Properties
+
+| Name | Type | Description |
+| --- | --- | --- |
+| id | `int` | Primary Key. |
+| name | `string` | Name of the assembly. |
+
+#### Relationships
+
+### `Field` Node
+
+Represents a C# field that resides within a C# type.
+
+#### Properties
+
+| Name | Type | Description |
+| --- | --- | --- |
+| id | `int` | Primary Key. |
+| isAssembly | `boolean` | [Read](#typeInfo) |
+| isFamily | `boolean` | [Read](#typeInfo) |
+| isFamilyAndAssembly | `boolean` | [Read](#typeInfo) |
+| isFamilyOrAssembly | `boolean` | [Read](#typeInfo) |
+| isInitOnly | `boolean` | [Read](#typeInfo) |
+| isLiteral | `boolean` | [Read](#typeInfo) |
+| isNotSerialized | `boolean` | [Read](#typeInfo) |
+| isPinvokeImpl | `boolean` | [Read](#typeInfo) |
+| isPrivate | `boolean` | [Read](#typeInfo) |
+| isPublic | `boolean` | [Read](#typeInfo) |
+| isSecurityCritical | `boolean` | [Read](#typeInfo) |
+| isSecuritySafeCritical | `boolean` | [Read](#typeInfo) |
+| isSecurityTransparent | `boolean` | [Read](#typeInfo) |
+| isSpecialName | `boolean` | [Read](#typeInfo) |
+| isStatic | `boolean` | [Read](#typeInfo) |
+| name | `string | [Read](#typeInfo) |
+
+##### Omitted Properties
+
+- IsCollectable, is irrelevant for documentation purposes.
+- MetadataToken
+
+#### Relationships
+
+### `Method` Node
+
+#### Properties
+
+| Name | Type | Description |
+| --- | --- | --- |
+| id | `int` | Primary Key. |
+
+#### Relationships
+
+
+### `Property` Node
+
+
+
 ### Why Type Members are Nodes
 
 `Type` members are nodes because, members need to have their own relationships separate from their declaring type.
@@ -238,4 +325,5 @@ graph LR
 > Although you must store a relationship in a particular direction, Neo4j has equal traversal performance in either direction, so you can query the relationship without specifying direction. - [Neo4j Graph Guidelines](https://neo4j.com/docs/getting-started/current/data-modeling/guide-data-modeling/)
 
 <a name="typeInfo"></a>
-#### Microsoft [`TypeInfo`](https://learn.microsoft.com/en-us/dotnet/api/system.reflection.typeinfo)
+#### [`TypeInfo`](https://learn.microsoft.com/en-us/dotnet/api/system.reflection.typeinfo)
+#### [`FieldInfo`](https://learn.microsoft.com/en-us/dotnet/api/system.reflection.fieldinfo)
