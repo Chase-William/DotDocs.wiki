@@ -14,6 +14,9 @@
 | Event | Refers to a C# event residing within a C# type. |
 | Method | Refers to a C# method residing within a C# type. |
 | Field | Refers to a C# field residing within a C# type. |
+| CommonComment | Refers to a comment denoting a C# field, property, or event. |
+| TypeComment | Refers to a comment denoting a C# type. |
+| MethodComment | Refers to a comment denoting a C# method. |
 
 ```mermaid
 graph LR
@@ -225,7 +228,7 @@ Comments do not create their own relationships, as they have an Out-Degree *(out
 
 ### `CommonComment` Node
 
-Represents a comment denoting a C# field or event.
+Represents a comment denoting a C# field, property, or event.
 
 #### Properties
 
