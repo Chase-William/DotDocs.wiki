@@ -32,9 +32,9 @@ graph LR
     AC -->|HAS| TD(TypeD)
     AC -->|HAS| TE(TypeE)
     AC -->|HAS| TF(TypeF)
-    TF -->|HAS| CF(CommentF)
-    TA -->|HAS| CA(CommentA)
-    TD -->|HAS| CD(CommentD)
+    TF -->|HAS| TCF(TypeCommentF)
+    TA -->|HAS| TCA(TypeCommentA)
+    TD -->|HAS| TCD(TypeCommentD)
     TE -->|USES| TF
     TF -->|HAS| EA(EventA)
     TF -->|HAS| PROPA(PropertyA)
