@@ -116,22 +116,66 @@ graph LR
 
 | Name | Type | Description |
 | --- | --- | --- |
-| id | `int` | Primary Key. |
+| id | `int` | Primary Key. | [Read](#typeInfo)
+| assemblyQualifiedName | `string` | 
+| containsGenericParameters | `boolean` | [Read](#typeInfo) |
 | fullName | `string` | [Read](#typeInfo) |
+| hasElementType | `boolean` | [Read](#typeInfo) |
+| isAbstract | `boolean` | [Read](#typeInfo) |
+| isAnsiClass | `boolean` | [Read](#typeInfo) |
+| isArray | `boolean` | [Read](#typeInfo) |
+| isAutoClass | `boolean` | [Read](#typeInfo) |
+| isAutoLayout | `boolean` | [Read](#typeInfo) |
+| isByRef | `boolean` | [Read](#typeInfo) |
+| isByRefLike | `boolean` | [Read](#typeInfo) |
+| isClass | `boolean` | [Read](#typeInfo) |
+| isCollectible | `boolean` | [Read](#typeInfo) |
+| isCOMObject | `boolean` | [Read](#typeInfo) |
+| isConstructedGenericType | `boolean` | [Read](#typeInfo) |
+| isContextful | `boolean` | [Read](#typeInfo) |
+| isEnum | `boolean` | [Read](#typeInfo) |
+| isExplicitLayout | `boolean` | [Read](#typeInfo) |
+| isGenericMethodParameter | `boolean` | [Read](#typeInfo) |
+| isGenericParameter | `boolean` | [Read](#typeInfo) |
+| isGenericType | `boolean` | [Read](#typeInfo) |
+| isGenericTypeDefinition | `boolean` | [Read](#typeInfo) |
+| isGenericTypeParameter | `boolean` | [Read](#typeInfo) |
+| isInterface | `boolean` | [Read](#typeInfo) |
+| isLayoutSequential | `boolean` | [Read](#typeInfo) |
+| isMarshalByRef | `boolean` | [Read](#typeInfo) |
+| isNested | `boolean` | [Read](#typeInfo) |
+| isNestedAssembly | `boolean` | [Read](#typeInfo) |
+| isNestedFamANDAssem | `boolean` | [Read](#typeInfo) |
+| isNestedFamily | `boolean` | [Read](#typeInfo) |
+| isNestedFamORAssem | `boolean` | [Read](#typeInfo) |
+| isNestedPrivate | `boolean` | [Read](#typeInfo) |
+| isNestedPublic | `boolean` | [Read](#typeInfo) |
+| isPublic | `boolean` | [Read](#typeInfo) |
+| isSealed | `boolean` | [Read](#typeInfo) |
+| isSerializable | `boolean` | [Read](#typeInfo) |
+| isSignatureType | `boolean` | [Read](#typeInfo) |
+| isSZArray | `boolean` | [Read](#typeInfo) |
+| isTypeDefinition | `boolean` | [Read](#typeInfo) |
+| isUnicodeClass | `boolean` | [Read](#typeInfo) |
+| isValueType | `boolean` | [Read](#typeInfo) |
+| isVariableBoundArray | `boolean` | [Read](#typeInfo) |
+| isVisible | `boolean` | [Read](#typeInfo) |
 | name | `string` | [Read](#typeInfo) |
 | namespace | `string` | [Read](#typeInfo) |
-| isPublic | `boolean` | [Read](#typeInfo) |
-| isPrivate | `boolean` | Denotes if accessibility has been marked private. |
-| isInternal | `boolean` | Denotes if accessibility has been marked internal. |
-| isProtected | `boolean` | Denotes if accessibility has been marked protected. |
-| isAbstract | `boolean` | [Read](#typeInfo) |
-| isStatic | `boolean` | [Read](#typeInfo) |
-| isClass | `boolean` | [Read](#typeInfo) |
-| isEnum | `boolean` | [Read](#typeInfo) |
-| isValueType | `boolean` | [Read](#typeInfo) |
-| isInterface | `boolean` | [Read](#typeInfo) |
-| isGenericType | `boolean` | [Read](#typeInfo) |
-| isConstructedGenericType | `boolean` | **HOW AM I HANDLING THESE BAD BOIS** |
+
+| isStatic | `boolean` | [Read](#typeInfo) | // Check this
+
+Omitted:
+- genericParameterPosition
+- GUID
+- isImport 
+- isPointer
+- isPrimitive
+- isSecurityCritical
+- isSecuritySafeCritical
+- isSecurityTransparent
+- isSpecialName // So what are we doing with backing fields?
+- MetadataToken
 
 ### Relationships
 
