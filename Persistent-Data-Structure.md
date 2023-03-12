@@ -120,6 +120,17 @@ graph LR
 | fullName | `string` | [Read](#typeInfo) |
 | name | `string` | [Read](#typeInfo) |
 | namespace | `string` | [Read](#typeInfo) |
+| isPublic | `boolean` | [Read](#typeInfo) |
+| isPrivate | `boolean` | Denotes if accessibility has been marked private. |
+| isInternal | `boolean` | Denotes if accessibility has been marked internal. |
+| isProtected | `boolean` | Denotes if accessibility has been marked protected. |
+| isAbstract | `boolean` | [Read](#typeInfo) |
+| isStatic | `boolean` | [Read](#typeInfo) |
+| isClass | `boolean` | [Read](#typeInfo) |
+| isEnum | `boolean` | [Read](#typeInfo) |
+| isValueType | `boolean` | [Read](#typeInfo) |
+| isInterface | `boolean` | [Read](#typeInfo) |
+
 
 ### Relationships
 
@@ -140,4 +151,4 @@ graph LR
 > Although you must store a relationship in a particular direction, Neo4j has equal traversal performance in either direction, so you can query the relationship without specifying direction. - [Neo4j Graph Guidelines](https://neo4j.com/docs/getting-started/current/data-modeling/guide-data-modeling/)
 
 <a name="typeInfo"></a>
-### [Microsoft `TypeInfo`](https://learn.microsoft.com/en-us/dotnet/api/system.reflection.typeinfo)
+#### Microsoft [`TypeInfo`](https://learn.microsoft.com/en-us/dotnet/api/system.reflection.typeinfo)
