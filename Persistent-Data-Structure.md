@@ -116,8 +116,8 @@ graph LR
 
 | Name | Type | Description |
 | --- | --- | --- |
-| id | `int` | Primary Key. | [Read](#typeInfo)
-| assemblyQualifiedName | `string` | 
+| id | `int` | Primary Key. | 
+| assemblyQualifiedName | `string` | [Read](#typeInfo) |
 | containsGenericParameters | `boolean` | [Read](#typeInfo) |
 | fullName | `string` | [Read](#typeInfo) |
 | hasElementType | `boolean` | [Read](#typeInfo) |
