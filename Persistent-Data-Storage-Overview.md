@@ -8,7 +8,7 @@ We want to store project type & member information so that webpages can be gener
 
 Due to the nature of type systems, a graph database would be the best option for representation. From my research online, `neo4j` is a *rather large* solution, being called a *800lbs gorilla* by an instructor at RIT, but it overs a lot of community support. This includes tools to assist with learning how to use the damn thing which is paramount considering graph databases are new to me.
 
-#### What a Repository should Store
+### What a Repository should Store
 
 We are looking to record the following information:
 1. Repository
@@ -38,23 +38,15 @@ We are looking to record the following information:
     3. The accessibility modifiers this member has *(e.g, private, public, internal...)*
     4. The data type of this member
 
-#### User Assemblies
+### User Assemblies
 
 We will be storing all information about a repository that could be used in either *external* or *internal* perspectives. This will prevent *partial data* as maybe not everything is present in the database to view the repository in an *internal* perspective. I could allow a repo to be uploaded with only the information needed for *external* perspective, but what if they want to change that later? Yes, the server could pull it back down using the saved *url* and *commit hash* to reprocess. Yes, another repository referencing this repository as a supporting repository would only have access to those public members, therefore, this reprocess could work. However, I am not interested in adding this extra complexity for seemingly little gain. All projects using this are open source, so all their information is visible anyway making this concept pointless.
 
 Expanding on the *partial data* idea, this could make version tracking and any *clever* mechanics for duplication reduction much more difficult to implement/troubleshoot.
 
-#### Supporting Assemblies
+### Supporting Assemblies
 
 Supporting assemblies will have all information required for either `external` or `internal` perspectives saved.
-
-#### Association
-
-
-
-### Assumptions
-
-When a user request documentation for a project, we assume all locally defined projects referenced are to be apart of *this* project and version.
 
 **What local projects referenced that are actually git sub-modules?**
 
@@ -64,7 +56,7 @@ When a user request documentation for a project, we assume all locally defined p
 2. When handling different versions of the same assembly, should we store snapshots or diffs?
 3. Should the web server for the user website be a separate server than the one processing the C# projects? Meaning, the web server for users could be a `Node.js` application, whereas, the C# project processing server can be a `ASP.NET` server running `.NET 6.0`.
 
-##### A developer attempts to add an assembly that has already been added indirectly as a supporting assembly to another repository. How will this work?
+#### A developer attempts to add an assembly that has already been added indirectly as a supporting assembly to another repository. How will this work?
 
 Since we are storing all information for `external` and `internal` perspectives for supporting assemblies; we can simply inform the user this repository has already been documented.
 
@@ -87,6 +79,11 @@ Using assembly versions for version tracking was selected as it offers the most 
 See Questions.
 
 #### Should members be their own nodes or be apart of their owning type's node?
+
+#### Generics?!? Constructed Generic Types?!?
+
+Both generic types and constructed generic types will be saved as normal concrete types would.
+
 
 
 
