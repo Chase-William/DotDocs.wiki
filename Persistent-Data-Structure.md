@@ -130,7 +130,8 @@ graph LR
 | isEnum | `boolean` | [Read](#typeInfo) |
 | isValueType | `boolean` | [Read](#typeInfo) |
 | isInterface | `boolean` | [Read](#typeInfo) |
-
+| isGenericType | `boolean` | [Read](#typeInfo) |
+| isConstructedGenericType | **HOW AM I HANDLING THESE BAD BOIS |
 
 ### Relationships
 
