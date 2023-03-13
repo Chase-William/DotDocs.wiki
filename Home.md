@@ -73,3 +73,34 @@ graph LR
 
 The `return` of this method will be a list of root nodes.
 
+##### `public` `Repository` SetActiveProject()
+
+Responsible for prompting the user **in the console application (subject to change)** if multiple root project were found. If only one root project was found, the *ActiveProject* property is set automatically.
+
+The `return` of this method is for method chaining.
+
+##### `public` `Repository` EnableDocumentationGeneration()
+
+Responsible for recursively enabling documentation generation in all `.csproj` files in the tree present in the *ActivePRoject* property.
+
+> This method delegates calls to other functions residing in the `ProjectDocument` type that perform IO operations, therefore, `IOExceptions` are plausible.
+
+The `return` of this method is for method chaining.
+
+##### `public` `Repository` Build()
+
+Responsible for initiating the build process for the active project tree.
+
+The `return` of this method is for method chaining.
+
+##### `public` `Repository` Prepare()
+
+Responsible for performing any changes required after building but before documenting.
+
+The `return` of this method is for method chaining.
+
+##### `public` `Repository` Document()
+
+Responsible for finally *documenting* or updating the database to include new information.
+
+The `return` of this method is for method chaining.
