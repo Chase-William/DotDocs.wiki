@@ -57,3 +57,13 @@ Responsible for creating dependency graphs containing `.csproj` projects only. E
 
 Responsible for creating dependency trees of type `ProjectDocument` for each respective project file.
 
+```mermaid
+graph LR
+    PA(Project *root*) --> PB(Project)
+    PA --> PC(Project)
+    PC --> PD(Project)
+    PE(Project *root*) --> PF(Project)
+```
+
+> The above diagram illustrates a possible situation where there are two separate project trees in the repository. In this case, the user will be asked to choose which to document. If only one root project exists, documentation would proceed automatically. 
+
