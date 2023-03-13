@@ -182,15 +182,15 @@ Responsible for recursively loading all assemblies in a DFS *(i.e., Depth-First-
 
 Responsible for instantiating a new `ProjectBuildInstance` for the given *buildEval*. Calls *GetDependentBuilds(...)* during instantiation to ensure all dependencies are instantiated first. This approach creates a tree of `ProjectBuildInstances` with one root instance.
 
-> Note, this method is tightly coupled to `BuildProjectInstance.GetDependentBuilds(...)`.
+> Note, this method is tightly coupled to *BuildProjectInstance.GetDependentBuilds(...)*.
 
 The `return` of this method is the instantiated `ProjectBuildInstance` (i.e., all children instances are accounted for at this point).
 
-##### `static` `ImmutableArray<ProjectBuildInstance> GetDependentBuilds(`ProjectEvaluation` projectEval, `List<ProjectBuildInstance>` allProjects)
+##### `static` `ImmutableArray<ProjectBuildInstance>` GetDependentBuilds(`ProjectEvaluation` projectEval, `List<ProjectBuildInstance>` allProjects)
 
 Responsible for creating a collection of `ProjectBuildInstance`s that have been instantiated using `BuildProjectInstance.From(...)`.
 
-> Note, this method is tightly couple to `BuildProjectInstance.From(...)`.
+> Note, this method is tightly couple to *BuildProjectInstance.From(...)*.
 
 The `return` of this method is the collection of `ProjectBuildInstance`s and their children recursively.
 
