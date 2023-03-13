@@ -44,7 +44,7 @@ Here is a concise example of the two areas of interest on disk:
 .git/refs/head/main // This is a popular location for the head commit
 ```
 
-##### `public` `Repository` MakePorjectGraph()
+##### `public` `Repository` MakeProjectGraph()
 
 Responsible for creating dependency graphs containing `.csproj` projects only. Each project behaves like a node where it references it's dependencies.
 
@@ -52,3 +52,8 @@ Responsible for creating dependency graphs containing `.csproj` projects only. E
 2. Validate at least one `.csproj` file was found **TODO**
 3. Call `FindRootProjects(...)` passing in the project files found earlier
 4. Set the *ProjectGraphs* property to the results from `FindRootProject(...)
+
+##### `static` `IEnumerable<ProjectDocument>` FindRootProject(`List<string>` projectFiles)
+
+Responsible for creating dependency trees of type `ProjectDocument` for each respective project file.
+
