@@ -94,6 +94,8 @@ The `return` of this method is for method chaining.
 
 Responsible for analyzing the build results to prepare assembly information for documentation.
 
+Initiates the creation of models by calling `BuildInstance.MakeModels()`.
+
 The `return` of this method is for method chaining.
 
 ##### `public` `Repository` Document()
@@ -162,6 +164,16 @@ Using the *binlog* created from the build, `ProjectBuildInstance`s are created t
 
 The `return` of this method is for method chaining.
 
+##### `public` `BuildInstance` MakeModels()
+
+Responsible for calling the recursive `BuildInstance.Load(...)` method to begin loading all assemblies into memory using separate `MetadataLoadContext` instances.
+
+The `return` of this method is for method chaining.
+
+##### `void` Load(`ProjectBuildInstance` build, `ImmutableArray<string>` assemblies)
+
+Responsible for recursively loading all assemblies in a DFS *(i.e., Depth-First-Search, lowest level nodes to highest)* fashion. Calls the `ProjectBuildInstane.Load(...)` function on the current *build*'s build dependencies before calling it's own.
+
 ### `ProjectBuildInstance`
 
 #### Methods
@@ -181,3 +193,8 @@ Responsible for creating a collection of `ProjectBuildInstance`s that have been 
 > Note, this method is tightly couple to `BuildProjectInstance.From(...)`.
 
 The `return` of this method is the collection of `ProjectBuildInstance`s and their children recursively.
+
+##### `public` `void` Load(`ImmutableArray<string>` assemblies)
+
+Responsible for instantiating a `MetadataLoadContext` for *this* `ProjectBuildInstance` so that all defined types can be processed.
+
