@@ -21,8 +21,8 @@
 ```mermaid
 graph LR
     Repository -->|HAS| PA(Project)
-    Repository -->|HAS| PB(Project)
-    Repository -->|HAS| PC(Project)
+    PA -->|HAS| PB(Project)
+    PA -->|HAS| PC(Project)
     PA -->|PRODUCES| AA(Assembly)
     PB -->|PRODUCES| AB(Assembly)
     PC -->|PRODUCES| AC(Assembly)
