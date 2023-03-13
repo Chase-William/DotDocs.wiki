@@ -7,3 +7,48 @@ DotDocs is an online documentation registry for C# packages.
 2. Then authenticate you are the owner
 
 That's it, soon your repository will be available for reading by the public.
+
+## DotDocs.Core Project
+
+
+
+### Repository
+
+#### Methods
+
+##### `public` `Repository` Download()
+
+Responsible for cloning a repository to disk.
+
+1. Creates a directory to save the downloaded repository if needed.
+2. Uses `git` and `PowerShell` to perform a *git clone <url>* to the download location.
+3. Validate the download location is no longer empty.  **TODO**
+
+##### `public` `Repository` GetCommitInfo()
+
+Responsible for getting the commit SHA of the repository and setting the *Commit* property.
+
+1. Locate the *HEAD* file in the *.git/* directory
+  - Throw a `FileNotFoundException` if target doesn't exist
+2. Read in the *HEAD* file to determine where to find the commit hash
+3. Sanitize the text read from the *HEAD* file so it can become a usable path
+  - Throw a `FileNotFoundException` if new target doesn't exist
+4. Read in the target *(i.g., .git/refs/head/main)*
+5. Sanitize the text read
+6. Set the *Commit* property
+
+Here is a concise example of the two areas of interest on disk:
+
+```
+.git/HEAD // This provides the path below...
+.git/refs/head/main // This is a popular location for the head commit
+```
+
+##### `public` `Repository` MakePorjectGraph()
+
+Responsible for creating dependency graphs containing `.csproj` projects only. Each project behaves like a node where it references it's dependencies.
+
+1. Compile an array of all `.csproj` file locations in the repository
+2. Validate at least one `.csproj` file was found **TODO**
+3. Call `FindRootProjects(...)` passing in the project files found earlier
+4. Set the *ProjectGraphs* property to the results from `FindRootProject(...)
