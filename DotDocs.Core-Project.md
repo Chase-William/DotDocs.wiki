@@ -86,13 +86,13 @@ The `return` of this method is for method chaining.
 
 ##### `public` `Repository` Build()
 
-Responsible for initiating the build process for the active project tree.
+Responsible for initiating the build process for the active project tree and organizing the build results.
 
 The `return` of this method is for method chaining.
 
 ##### `public` `Repository` Prepare()
 
-Responsible for performing any changes required after building but before documenting.
+Responsible for analyzing the build results to prepare assembly information for documentation.
 
 The `return` of this method is for method chaining.
 
