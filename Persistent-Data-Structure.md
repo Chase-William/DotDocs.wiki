@@ -300,7 +300,7 @@ Represents a C# field that resides within a C# type.
 | isSecurityTransparent | `boolean` | [Read](#typeInfo) |
 | isSpecialName | `boolean` | [Read](#typeInfo) |
 | isStatic | `boolean` | [Read](#typeInfo) |
-| name | `string | [Read](#typeInfo) |
+| name | `string` | [Read](#typeInfo) |
 
 #### Relationships
 
