@@ -4,6 +4,8 @@ Welcome, this page contains documentation regarding the `DotDocs.Core` project i
 | --- | --- |
 | `Repository` | Used to manage a repository that must be downloaded then processed. |
 | `ProjectDocument` | Used to manage a `.csproj` file and store relationship data to other project files. |
+| `BuildInstance` | Used to manage and store information pertaining to an attempt made to build the project holistically. |
+| `ProjectBuildInstance` | Used to manage and store information pertaining for each individual `.csproj` build attempt.
 
 ## Types
 
@@ -135,3 +137,47 @@ Parameter *recursive* determines if the *GenerateDocumentationFile* flag should 
 ##### `public` `static` `ProjectDocument` From(`string` projectFile, `List<string>` projectFiles, `List<ProjectDocument>` projects)
 
 Instantiates a new `ProjectDocument` instance for the current specified *projectFile* while ensuring dependency projectFiles are instantiated recursively. 
+
+### `BuildInstance`
+
+#### Fields
+
+##### `MetadataLoadContext` mlc
+
+Responsible for holding the reflection only loaded assembly produced by this `ProjectBuildInstance`.
+
+> Important, the *mlc* is critical for inspecting the assembly and being able to document it's contents.
+
+Must be manually disposed of (i.e., implements `IDisposable`).
+
+#### Methods
+
+##### `public` `BuildInstance` Build()
+
+Responsible for kicking off the build using *msbuild* and the important [*binlog*](https://msbuildlog.com/) parameter. To perform the build, these commands are issues via a programmatically created commandline instance.
+
+If the build fails, a `BuildException` is thrown.
+
+Using the *binlog* created from the build, `ProjectBuildInstance`s are created to represent each individual `.csproj` build before being aggregated into a collection.
+
+The `return` of this method is for method chaining.
+
+### `ProjectBuildInstance`
+
+#### Methods
+
+##### `public` `static` `ProjectBuildInstance` From(`ProjectEvaluation` buildEval, `List<ProjectBuildInstance>` projects)
+
+Responsible for instantiating a new `ProjectBuildInstance` for the given *buildEval*. Calls *GetDependentBuilds(...)* during instantiation to ensure all dependencies are instantiated first. This approach creates a tree of `ProjectBuildInstances` with one root instance.
+
+> Note, this method is tightly coupled to `BuildProjectInstance.GetDependentBuilds(...)`.
+
+The `return` of this method is the instantiated `ProjectBuildInstance` (i.e., all children instances are accounted for at this point).
+
+##### `static` `ImmutableArray<ProjectBuildInstance> GetDependentBuilds(`ProjectEvaluation` projectEval, `List<ProjectBuildInstance>` allProjects)
+
+Responsible for creating a collection of `ProjectBuildInstance`s that have been instantiated using `BuildProjectInstance.From(...)`.
+
+> Note, this method is tightly couple to `BuildProjectInstance.From(...)`.
+
+The `return` of this method is the collection of `ProjectBuildInstance`s and their children recursively.
