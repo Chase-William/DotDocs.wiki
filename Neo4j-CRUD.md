@@ -53,11 +53,14 @@ graph LR
     TE -->|HAS| FA(Field)
 ```
 
-The key to inserting such a mess into a database is to perform a version of DFS *(i.e., Depth-First-Search)* with each node type.
+The key to inserting such a mess into a database is to perform a version of DFS *(i.e., Depth-First-Search)* with each node type. We start by inserting the nodes with the least *out-going* relationships *(i.e., the deepest level in the tree, also the ones with the most incoming relationships)*. Then, we work our way up one level at a time creating a new node and referencing an existing lower level node. With this approach, we *should* remove the possibility of inserting a node and attempt to establish a relationship with another node that doesn't exist yet. This high level approach applies to `Project`, `Assembly` and `Type` nodes.
 
+### Steps:
 1. Insert the `Repository` node
-2. Insert all projects in a DFS fashion
+2. Insert `Project` nodes
 3. Link `Repository` node to root `Project` node
+4. Insert `Assembly` nodes
+5. 
 
 #### Insert Type w/ Assembly Relationship
 
