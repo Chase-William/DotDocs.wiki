@@ -10,6 +10,10 @@ A Project node would have a `ProjectNode` and a corresponding `ProjectStateNode`
 
 An Assembly node would have a `AssemblyNode` and a corresponding `AssemblyStateNode`.
 
+<p align="center">
+  <img src="../resources/media/.docs.core-purple-1024x.png" style="width: 450px;margin-left: auto;margin-right: auto;">
+</p>
+
 For example, I can use this approach by creating a `TypeNode` that holds identity and a accompanying `TypeStateNode` tracking the state. A drawback of this approach is that each relationship needs to track state
 
 #### What if a single assembly in a chain of related projects/assemblies is updated to a new version?
