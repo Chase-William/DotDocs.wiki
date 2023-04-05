@@ -11,7 +11,7 @@ A Project node would have a `ProjectNode` and a corresponding `ProjectStateNode`
 An Assembly node would have a `AssemblyNode` and a corresponding `AssemblyStateNode`.
 
 <p align="center">
-  <img src="../blob/main/resources/media/Assembly-Version-Tracking-v1.png" style="width: 450px;margin-left: auto;margin-right: auto;">
+  <img src="../resources/media/Assembly-Version-Tracking-v1.png" style="width: 450px;margin-left: auto;margin-right: auto;">
 </p>
 
 <p align="center">
