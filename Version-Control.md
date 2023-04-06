@@ -23,17 +23,17 @@ An Assembly node would have a `AssemblyNode` and a corresponding `AssemblyStateN
 </p>
 
 <p align="center">
-  <img src="https://github.com/Chase-William/.Docs.Core/blob/main/resources/media/VT-Solution-Rel-Based.png" style="width: 450px;margin-left: auto;margin-right: auto;">
+  <img src="https://github.com/Chase-William/.Docs.Core/blob/main/resources/media/VT-Other-InRel.png" style="width: 450px;margin-left: auto;margin-right: auto;">
 </p>
 
 <p align="center">
-  <img src="https://github.com/Chase-William/.Docs.Core/blob/main/resources/media/VT-Solution-Node-Based.png" style="width: 450px;margin-left: auto;margin-right: auto;">
+  <img src="https://github.com/Chase-William/.Docs.Core/blob/main/resources/media/VT-Other-InNode.png" style="width: 450px;margin-left: auto;margin-right: auto;">
 </p>
 
 ### Step By Step Addition of Versions
 
 <p align="center">
-  <img src="https://github.com/Chase-William/.Docs.Core/blob/main/resources/media/VT-Solution-Node-Based.png" style="width: 450px;margin-left: auto;margin-right: auto;">
+  <img src="https://github.com/Chase-William/.Docs.Core/blob/main/resources/media/StepByStepVersionAddingExample.png" style="width: 450px;margin-left: auto;margin-right: auto;">
 </p>
 
 As show above, the addition of other versions into the system results in the neighboring version nodes requiring updates. Specifically, this behavior is similar of that of a `DoublyLinkedList` where each element *points* to the next and previous element. Each `from` property is inclusive meaning that the related state node does define that version. Each `to` property is exclusive meaning it defines up to, but not including it's referenced version.
