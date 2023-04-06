@@ -1,6 +1,5 @@
 DotDocs must be capable of tracking changes in an assembly over time (i.e., through different versions).
 
-After performing some research I found [this](https://faboo.org/2020/03/versioned-model/) by Bert Radke describing how relationships with a `from` and `to` property can be used to version track a node.
 
 > This approach involves separating the *identity* from the *state* as throughout all versions the identity remains constant whereas the state changes.
 
@@ -10,24 +9,24 @@ A Project node would have a `ProjectNode` and a corresponding `ProjectStateNode`
 
 An Assembly node would have a `AssemblyNode` and a corresponding `AssemblyStateNode`.
 
-<p align="center">
-  <img src="https://github.com/Chase-William/.Docs.Core/blob/main/resources/media/Assembly-Version-Tracking-v1.png" style="width: 450px;margin-left: auto;margin-right: auto;">
-</p>
+### Overview
+
+Version tracking will be implemented using an approach I found while researching [this](https://faboo.org/2020/03/versioned-model/) blog by Bert Radke describing how relationships with a `from` and `to` property can be used to version track a node.
 
 <p align="center">
-  <img src="https://github.com/Chase-William/.Docs.Core/blob/main/resources/media/Assembly-Version-Tracking-v2.png" style="width: 450px;margin-left: auto;margin-right: auto;">
+  <img src="https://github.com/Chase-William/.Docs.Core/blob/main/resources/media/SimpleVersionTrackingExample.png" style="width: 450px;margin-left: auto;margin-right: auto;">
 </p>
 
-<p align="center">
-  <img src="https://github.com/Chase-William/.Docs.Core/blob/main/resources/media/Assembly-Version-Tracking-v3.png" style="width: 450px;margin-left: auto;margin-right: auto;">
-</p>
+Specifically, this behavior is similar of that of a `DoublyLinkedList` where each element *points* to the next and previous element. Each `from` property is inclusive meaning that the related state node does define that version. Each `to` property is exclusive meaning it defines up to, but not including it's referenced version.
 
 <p align="center">
-  <img src="https://github.com/Chase-William/.Docs.Core/blob/main/resources/media/VT-Other-InRel.png" style="width: 450px;margin-left: auto;margin-right: auto;">
+  <img src="https://github.com/Chase-William/.Docs.Core/blob/main/resources/media/VT-Other-Rel-Based.png" style="width: 450px;margin-left: auto;margin-right: auto;">
 </p>
 
+
+
 <p align="center">
-  <img src="https://github.com/Chase-William/.Docs.Core/blob/main/resources/media/VT-Other-InNode.png" style="width: 450px;margin-left: auto;margin-right: auto;">
+  <img src="https://github.com/Chase-William/.Docs.Core/blob/main/resources/media/VT-Version-Node-Based.png" style="width: 450px;margin-left: auto;margin-right: auto;">
 </p>
 
 ### Step By Step Addition of Versions
@@ -36,7 +35,7 @@ An Assembly node would have a `AssemblyNode` and a corresponding `AssemblyStateN
   <img src="https://github.com/Chase-William/.Docs.Core/blob/main/resources/media/StepByStepVersionAddingExample.png" style="width: 450px;margin-left: auto;margin-right: auto;">
 </p>
 
-As show above, the addition of other versions into the system results in the neighboring version nodes requiring updates. Specifically, this behavior is similar of that of a `DoublyLinkedList` where each element *points* to the next and previous element. Each `from` property is inclusive meaning that the related state node does define that version. Each `to` property is exclusive meaning it defines up to, but not including it's referenced version.
+As show above, the addition of other versions into the system results in the neighboring version nodes requiring updates.
 
 ### Why is `from` Inclusive
 
