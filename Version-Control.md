@@ -61,4 +61,12 @@ Node Id:3 = [1.1.3]
 
 In this modified instance of the above example, we have changed node id:4 to have a `to` value of *1.1.0* instead of *1.1.3*, therefore, there is a gap in the version timeline between node id:4 and id:3. The system will be designed to stretch from a *from* version to that of the next *from* version to prevent this gap. Adding versions later that fall within a stretched region will use value comparisons to determine if the current definition accurately describes the incoming definition. If it does, continue using the existing definition and add the incoming version to a list of already checked versions (i.e., this could be used to prevent redundant comparisons if my system was different).
 
+### Property Version Tracking Example
 
+Below is an example of how a property and it's methods would be tracked:
+
+<p align="center">
+  <img src="https://github.com/Chase-William/.Docs.Core/blob/main/resources/media/VT-ASM-TYPE-PROPERTY-METHODS.png" style="width: 450px;margin-left: auto;margin-right: auto;">
+</p>
+
+The same idea would apply for fields, methods, and events where they have their identity node and corresponding state node.
