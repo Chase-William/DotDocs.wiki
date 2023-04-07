@@ -32,13 +32,13 @@ In this approach we have located the `other` property inside the identity node a
   <img src="https://github.com/Chase-William/.Docs.Core/blob/main/resources/media/StepByStepVersionAddingExample.png" style="width: 450px;margin-left: auto;margin-right: auto;">
 </p>
 
-As shown above, the addition of other versions into the system results in the neighboring version nodes requiring updates. 
+As shown above, the addition of other versions into the system results in the neighboring version nodes requiring updates just like a `DoublyLinkedList`.
 
 ### Why is `from` Inclusive
 
 Every relationship between a identity node and state node will contain a `from` property which will initially be set to the version used to create that relationship.
 
-#### Why is `to` Exclusive
+### Why is `to` Exclusive
 
 1. We cannot have two different definitions provided for a single version.
 2. The `to` property does not exist on the last node in a sequence.
