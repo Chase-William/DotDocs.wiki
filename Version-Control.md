@@ -70,3 +70,5 @@ Below is an example of how a property and it's methods would be tracked:
 </p>
 
 The same idea would apply for fields, methods, and events where they have their identity node and corresponding state node.
+
+Should identity nodes only be referenced by the corresponding state nodes as a means to linked them together as they change over time. Therefore, state nodes are to references by other state nodes to preserve which versions are associated together.
