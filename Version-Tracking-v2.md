@@ -15,4 +15,6 @@ In the diagram above we can see two identity nodes, node `i0` and `i1` each refe
 **See Diagram Below**
 ![graph](https://github.com/Chase-William/DotDocs/assets/46757278/336a8f15-1ae0-425c-a859-7b0ae926d762)
 - **It should be impossible for `s4` to depend on `s3` as the relationship between `s2` and `s5` proves `s4` existed before `s3`.**
-  - This can be deferred as the version and it's dependencies are inserted holistically or not at all at one given time. There are not partial inserts where later updates are required. 
+  - This can be deferred as the version and it's dependencies are inserted holistically or not at all at one given time. There are not partial inserts where later updates are required.
+- **Identity nodes only contain immutable data.**
+  - The contents of an identity node are to never change, any mutable content should find itself residing in a state node instead.
