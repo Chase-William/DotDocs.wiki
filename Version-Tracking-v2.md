@@ -1,7 +1,5 @@
 My second attempt at designing a better version tracking system.
 
-I found my previous design was too complicated and therefore error prone as well as having critical issues. For example, how do I easily show a type was removed in a particular version? A special key word? There must a better approach... Hence:
-
 # *State-to-State*
 
 This approach would mean forming relationships directly between state nodes to provide the needed baseline graph structure with version tracking.
