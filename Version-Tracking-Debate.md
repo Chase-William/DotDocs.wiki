@@ -1,4 +1,6 @@
-My second attempt at designing a better version tracking system.
+I wrote this so that I may decide which of my two approaches for versioning tracking is superior.
+
+In short, *State-to-State* is the victor. 🎉
 
 # *State-to-State*
 
