@@ -68,7 +68,7 @@ My decision? Well... I will use the *State-to-State* approach as it's simplicity
 - **It should be impossible for `s4` to depend on `s3` as the relationship between `s2` and `s5` proves `s4` existed before `s3`.**
   - This can be deferred as the version and it's dependencies are inserted holistically or not at all at one given time. There are not partial inserts where later updates are required.
 - **Identity nodes only contain immutable data.**
-  - The contents of an identity node are to never change, any mutable content should find itself residing in a state node instead.
+  - The contents of an identity node are to never change, any mutable content should find itself resting within a state node.
 - **The absence of a state node in a particular version means it was deleted in that release.** *(when viewing a version that was successfully inserted)*
   - Absence, depending on context can also mean the version was never added to the graph.
 - **A state node should never reference another state node that does not already exist.**
