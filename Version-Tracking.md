@@ -73,3 +73,14 @@ My decision? Well... I will use the *State-to-State* approach as it's simplicity
   - Absence, depending on context can also mean the version was never added to the graph.
 - **A state node should never reference another state node that does not already exist.**
   - Dependencies should be inserted before dependents.
+
+## Insertion Process
+
+This section presents guidelines for insertion of new data into the graph.
+
+1. Check for existing identity node.
+2. *(OPTIONAL)* Create identity node if needed.
+3. Create state node.
+4. Attach state node to identity node.
+
+The steps above should be repeated for all types of identity/state node groups.
